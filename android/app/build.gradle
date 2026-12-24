@@ -8,10 +8,10 @@ android {
 
     defaultConfig {
         applicationId "net.smalltalkapps.tolerance"
-        minSdk 21
+        minSdk 24
         targetSdk 36
-        versionCode 15
-        versionName "Prism"
+        versionCode 16
+        versionName "Spectrum"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
