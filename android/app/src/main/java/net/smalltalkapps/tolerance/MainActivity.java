@@ -2,9 +2,11 @@ package net.smalltalkapps.tolerance;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.WebChromeClient;
@@ -17,8 +19,13 @@ import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends AppCompatActivity {
@@ -35,9 +42,28 @@ public class MainActivity extends AppCompatActivity {
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
         new RateHelper(this).notifyAppLaunch();
         setContentView(R.layout.activity_main);
+
+        View coordinator = findViewById(R.id.coordinatorLayout);
+        View appBar = findViewById(R.id.appBarLayout);
+        View content = findViewById(R.id.contentContainer);
+        if (coordinator != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(coordinator, (v, windowInsets) -> {
+                Insets insets = windowInsets.getInsets(
+                        WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+                );
+                if (appBar != null) {
+                    appBar.setPadding(insets.left, insets.top, insets.right, 0);
+                }
+                if (content != null) {
+                    content.setPadding(insets.left, 0, insets.right, insets.bottom);
+                }
+                return WindowInsetsCompat.CONSUMED;
+            });
+        }
 
         mWebView = findViewById(R.id.webview);
         mProgressBar = findViewById(R.id.progressBar);
@@ -100,9 +126,7 @@ public class MainActivity extends AppCompatActivity {
                 return super.shouldInterceptRequest(view, request);
             }
 
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                Uri uri = request.getUrl();
+            private boolean handleUrl(Uri uri) {
                 String scheme = uri != null ? uri.getScheme() : null;
                 String host = uri != null ? uri.getHost() : null;
                 if ("https".equalsIgnoreCase(scheme) && (LOCAL_DOMAIN.equalsIgnoreCase(host) || HOST_DOMAIN.equalsIgnoreCase(host))) {
@@ -120,9 +144,32 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return handleUrl(request.getUrl());
+            }
+
+            @SuppressWarnings("deprecation")
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return handleUrl(url != null ? Uri.parse(url) : null);
+            }
+
+            @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame()) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && request.isForMainFrame()) {
                     // If local loading fails for any reason, try remote URL if connected
+                    if (isNetworkAvailable()) {
+                        mWebView.loadUrl(TARGET_URL);
+                    } else {
+                        showOfflineScreen();
+                    }
+                }
+            }
+
+            @SuppressWarnings("deprecation")
+            @Override
+            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
                     if (isNetworkAvailable()) {
                         mWebView.loadUrl(TARGET_URL);
                     } else {

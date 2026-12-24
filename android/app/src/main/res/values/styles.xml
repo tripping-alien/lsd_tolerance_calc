@@ -4,7 +4,5 @@
         <item name="colorPrimaryVariant">#c084fc</item>
         <item name="colorOnPrimary">#FFFFFF</item>
         <item name="android:windowBackground">#0f081d</item>
-        <item name="android:statusBarColor">#0f081d</item>
-        <item name="android:navigationBarColor">#0f081d</item>
     </style>
 </resources>
