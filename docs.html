@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Model Formula &amp; Receptor Kinetics Docs — Tolerance Model</title>
+  <meta name="description" content="Technical documentation of the 7-day 5-HT2A receptor downregulation piecewise curve, dose-intensity scaling factors, and client-side privacy architecture.">
+  <meta name="author" content="SmallTalk Apps">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://lsd-tolerance-calc.onrender.com/docs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lsd-tolerance-calc.onrender.com/docs.html">
+  <meta property="og:title" content="Model Formula &amp; Receptor Kinetics Docs — Tolerance Model">
+  <meta property="og:description" content="Piecewise 7-day tolerance decay schedule, intensity adjustment formula, and client-side privacy architecture.">
+  <meta property="og:image" content="https://lsd-tolerance-calc.onrender.com/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Model Formula &amp; Receptor Kinetics Docs — Tolerance Model">
+  <meta name="twitter:description" content="Piecewise 7-day tolerance decay schedule and pharmacokinetic estimation formula.">
+  <meta name="twitter:image" content="https://lsd-tolerance-calc.onrender.com/og-preview.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "5-HT2A Receptor Downregulation & 7-Day Tolerance Model Specification",
+        "url": "https://lsd-tolerance-calc.onrender.com/docs.html",
+        "description": "Mathematical specification for estimating transient 5-HT2A receptor tolerance decay across a 168-hour cycle.",
+        "author": { "@type": "Organization", "name": "SmallTalk Apps", "url": "https://smalltalkapps.art/" },
+        "image": "https://lsd-tolerance-calc.onrender.com/og-preview.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Calculator", "item": "https://lsd-tolerance-calc.onrender.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Model Docs", "item": "https://lsd-tolerance-calc.onrender.com/docs.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f081d; color: #e2e8f0; margin: 0; padding: 24px 16px; line-height: 1.65; }
+    main { max-width: 760px; margin: 0 auto; background: #19102e; border: 1px solid rgba(167,139,250,0.3); border-radius: 16px; padding: 28px; }
+    h1, h2 { color: #e9d5ff; }
+    a { color: #c084fc; }
+    pre, code { background: #0b0517; border-radius: 8px; padding: 2px 6px; font-family: monospace; color: #ddd6fe; }
+    pre { padding: 14px; overflow-x: auto; border: 1px solid rgba(167,139,250,0.2); }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid rgba(167,139,250,0.2); padding: 8px 10px; text-align: left; }
+    th { color: #d8b4fe; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Breadcrumb"><a href="./">Home Calculator</a> &rsaquo; Model Documentation</nav>
+    <h1>5-HT2A Tolerance Kinetics Specification</h1>
+    <p>This document details the educational estimation equations used in the <a href="./">Tolerance Model Calculator</a>. The tool visualizes empirical community pharmacokinetics relating elapsed recovery hours and prior dosage magnitude to transient serotonin 5-HT2A receptor downregulation.</p>
+
+    <h2>1. Calculation Formula</h2>
+    <pre><code>daysElapsed = hoursSinceLastDose / 24
+effectiveMultiplier = max(1.0, baseMultiplier(daysElapsed) * intensityFactor(lastDoseUg))
+estimatedDoseUg = round(desiredTargetUg * effectiveMultiplier)
+recoveryPercent = min(100, round((hoursSinceLastDose / 168) * 100))</code></pre>
+
+    <h2>2. Piecewise Decay Schedule</h2>
+    <table>
+      <thead><tr><th>Window (days)</th><th>Base Multiplier</th><th>Estimated Recovery Stage</th></tr></thead>
+      <tbody>
+        <tr><td>0.0 &ndash; 0.5 days</td><td>3.50&times;</td><td>Acute receptor internalization (0%&ndash;7%)</td></tr>
+        <tr><td>0.5 &ndash; 1.0 days</td><td>2.50&times;</td><td>High residual tolerance (7%&ndash;14%)</td></tr>
+        <tr><td>1.0 &ndash; 2.0 days</td><td>1.80&times;</td><td>Moderate downregulation (14%&ndash;29%)</td></tr>
+        <tr><td>2.0 &ndash; 3.0 days</td><td>1.40&times;</td><td>Moderate-low downregulation (29%&ndash;43%)</td></tr>
+        <tr><td>3.0 &ndash; 4.0 days</td><td>1.20&times;</td><td>Gradual receptor recycling (43%&ndash;57%)</td></tr>
+        <tr><td>4.0 &ndash; 5.0 days</td><td>1.10&times;</td><td>Residual adaptation (57%&ndash;71%)</td></tr>
+        <tr><td>5.0 &ndash; 6.0 days</td><td>1.05&times;</td><td>Near baseline sensitivity (71%&ndash;86%)</td></tr>
+        <tr><td>6.0 &ndash; 7.0 days</td><td>1.02&times;</td><td>Late baseline return (86%&ndash;99%)</td></tr>
+        <tr><td>&ge; 7.0 days (168+ hours)</td><td>1.00&times;</td><td>Full 7-day baseline reset (100%)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Intensity Weighting &amp; Client-Side Privacy</h2>
+    <p>Higher initial exposure induces proportionally stronger receptor desensitization. The calculator applies a bounded intensity scaler ranging from <code>0.95&times;</code> (low exposure &le; 50 &mu;g) up to <code>1.15&times;</code> (&gt; 200 &mu;g). All computations run locally in your browser with zero network transmission or server logging.</p>
+
+    <p><a href="./">&larr; Back to Calculator</a> &bull; <a href="about.html">About &amp; Harm-Reduction Notice</a></p>
+  </main>
+</body>
+</html>

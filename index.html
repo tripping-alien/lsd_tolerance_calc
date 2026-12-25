@@ -7,16 +7,20 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title id="app-title-tag">LSD Tolerance Model (WebGL Rainbow)</title>
+    <title id="app-title-tag">LSD Tolerance Calculator &amp; 5-HT2A Recovery Model</title>
     <meta name="msvalidate.01" content="2F2A973A3D2E0F40E9B3221A4C6B14ED" />
 
-    <!-- SEO and Metadata (Original Peak High-Impression Configuration) -->
-    <meta name="description" content="Educational LSD Tolerance Calculator based on a 7-day receptor downregulation model. Includes a WebGL rainbow background and multilingual support.">
-    <meta name="keywords" content="LSD, tolerance, calculator, dosing, psychedelic, 5-HT2A, microdosing, pharmacology, WebGL, three.js">
-    <meta name="author" content="Gemini Model">
+    <!-- SEO and Metadata -->
+    <meta name="description" content="Educational LSD tolerance calculator modeling 5-HT2A receptor downregulation, 7-day recovery curves, dose-weighting kinetics, and scientific harm-reduction FAQs.">
+    <meta name="keywords" content="LSD tolerance calculator, acid tolerance calculator, 5-HT2A receptor downregulation, psychedelic tolerance chart, 7-day recovery model, pharmacokinetics visualizer">
+    <meta name="author" content="SmallTalk Apps">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://lsd-tolerance-calc.onrender.com/">
+    <link rel="alternate" hreflang="en" href="https://lsd-tolerance-calc.onrender.com/">
+    <link rel="alternate" hreflang="ru" href="https://lsd-tolerance-calc.onrender.com/?lang=RU">
+    <link rel="alternate" hreflang="he" href="https://lsd-tolerance-calc.onrender.com/?lang=HE">
+    <link rel="alternate" hreflang="x-default" href="https://lsd-tolerance-calc.onrender.com/">
 
     <!-- Social Media / Open Graph Tags -->
     <meta property="og:title" content="LSD Tolerance Model: Time-based Dosing Calculator">
@@ -36,21 +40,86 @@
     <meta name="twitter:description" content="Educational LSD Tolerance Calculator based on a 7-day receptor downregulation model.">
     <meta name="twitter:image" content="https://lsd-tolerance-calc.onrender.com/og-preview.png">
 
-    <!-- Schema.org WebApplication JSON-LD -->
+    <!-- Schema.org Graph: WebApplication + WebPage + FAQPage + Organization -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "LSD Tolerance Model",
-        "url": "https://lsd-tolerance-calc.onrender.com/",
-        "description": "Educational LSD Tolerance Calculator based on a 7-day receptor downregulation model with dynamic WebGL visuals.",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "All",
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-        }
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "@id": "https://lsd-tolerance-calc.onrender.com/#webapp",
+                "name": "LSD Tolerance Model",
+                "url": "https://lsd-tolerance-calc.onrender.com/",
+                "description": "Educational LSD Tolerance Calculator based on a 7-day 5-HT2A receptor downregulation decay model with dynamic WebGL visuals and multilingual support.",
+                "applicationCategory": "EducationalApplication",
+                "operatingSystem": "All",
+                "browserRequirements": "Requires modern JavaScript and optional WebGL support",
+                "inLanguage": ["en", "ru", "he"],
+                "author": {
+                    "@type": "Organization",
+                    "name": "SmallTalk Apps",
+                    "url": "https://smalltalkapps.art/"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://lsd-tolerance-calc.onrender.com/#webpage",
+                "url": "https://lsd-tolerance-calc.onrender.com/",
+                "name": "LSD Tolerance Calculator & 5-HT2A Recovery Model",
+                "description": "Interactive pharmacokinetics and 5-HT2A receptor downregulation simulation with 7-day tolerance decay reference table and methodology guide.",
+                "primaryImageOfPage": {
+                    "@type": "ImageObject",
+                    "url": "https://lsd-tolerance-calc.onrender.com/og-preview.png",
+                    "width": 1200,
+                    "height": 630
+                },
+                "isPartOf": {
+                    "@id": "https://lsd-tolerance-calc.onrender.com/#webapp"
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "How long does 5-HT2A psychedelic tolerance take to reset to baseline?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Empirical harm-reduction models observe rapid acute tachyphylaxis within hours of administration followed by gradual 5-HT2A receptor resensitization toward baseline (~1.0x) over roughly 7 to 14 days depending on prior dose intensity."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "How does the 7-day tolerance multiplier formula work?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "The calculator maps elapsed time since the previous session to a piecewise decay multiplier (from 3.5x under 12 hours down to 1.02x at day 6 and 1.0x at day 7+) scaled by a mild prior-dose intensity factor (0.95x to 1.15x)."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Does this tool run privately without sending health data to a server?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Yes. All pharmacokinetics calculations, language preferences, and Three.js WebGL rendering run 100% client-side in your browser with zero analytics tracking or server storage."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Is tolerance reset identical for every individual?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No. Individual metabolism, serotonin receptor turnover, concomitant medications, and set/setting vary widely, so mathematical decay curves are strictly educational approximations rather than medical advice."
+                        }
+                    }
+                ]
+            }
+        ]
     }
     </script>
 
@@ -245,22 +314,6 @@
             .header-bg { padding: 0.75rem 1rem !important; }
         }
     </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Tolerance Model — Receptor Pharmacokinetics Calculator",
-    "description": "Scientific pharmacokinetics and receptor down-regulation decay curve simulation model with interactive dosing estimations.",
-    "thumbnailUrl": "https://lsd-tolerance-calc.onrender.com/og-preview.png",
-    "primaryImageOfPage": {
-      "@type": "ImageObject",
-      "url": "https://lsd-tolerance-calc.onrender.com/og-preview.png",
-      "width": 512,
-      "height": 512
-    }
-  }
-  </script>
 </head>
 <body class="min-h-screen">
 
@@ -330,8 +383,70 @@
                     <h3 id="disclaimer-title" class="font-bold text-sm mb-1.5">Educational Harm Reduction Notice</h3>
                     <p id="disclaimer-body" class="leading-relaxed">This mathematical curve is an educational harm-reduction estimation tool based on community-reported 5-HT2A serotonin receptor downregulation over 7 to 14 days. Individual pharmacology varies; verify dosing safely and responsibly.</p>
                 </div>
-                <footer class="mt-6 text-center text-xs opacity-75">
-                    <span>Developed by <a href="https://smalltalkapps.art/" target="_blank" rel="noopener" class="underline font-semibold hover:text-emerald-400">SmallTalk Apps</a> &bull; Harm Reduction &amp; Scientific Education</span>
+
+                <!-- Educational Reference & Decay Model Table (Static Crawlable Content) -->
+                <section aria-labelledby="methodology-heading" class="mt-7 pt-6 border-t border-purple-500/30 text-left space-y-4">
+                    <h2 id="methodology-heading" class="text-lg font-bold text-purple-200">5-HT2A Receptor Downregulation &amp; 7-Day Recovery Model</h2>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        Classic serotonergic psychedelics act primarily as partial agonists at cortical <strong>5-HT2A receptors</strong>. Immediately after receptor activation, beta-arrestin recruitment drives rapid receptor internalization (acute tachyphylaxis), temporarily lowering subjective sensitivity to subsequent doses even after plasma clearance is complete.
+                    </p>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        Our educational tolerance estimator models recovery across a 168-hour (7-day) baseline curve scaled by a mild prior-dose intensity factor (<code>0.95&times;</code> for &le;50 &mu;g up to <code>1.15&times;</code> above 200 &mu;g). Review the complete <a href="docs.html" class="underline text-purple-300 hover:text-purple-100">mathematical specification</a> or <a href="about.html" class="underline text-purple-300 hover:text-purple-100">harm-reduction methodology</a> for full details.
+                    </p>
+
+                    <div class="overflow-x-auto rounded-xl border border-purple-500/30 bg-black/30">
+                        <table class="w-full text-xs text-left border-collapse">
+                            <caption class="sr-only">7-Day LSD Tolerance Multiplier and Recovery Schedule</caption>
+                            <thead class="bg-purple-950/60 text-purple-200">
+                                <tr>
+                                    <th class="py-2.5 px-3 font-semibold">Elapsed Time</th>
+                                    <th class="py-2.5 px-3 font-semibold">Base Multiplier</th>
+                                    <th class="py-2.5 px-3 font-semibold">Receptor Recovery</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-purple-900/40 text-gray-300">
+                                <tr><td class="py-2 px-3">Under 12 hours</td><td class="py-2 px-3 font-mono text-red-400">3.50&times;</td><td class="py-2 px-3">0% &ndash; 7% (Peak Tachyphylaxis)</td></tr>
+                                <tr><td class="py-2 px-3">12 &ndash; 24 hours</td><td class="py-2 px-3 font-mono text-red-300">2.50&times;</td><td class="py-2 px-3">7% &ndash; 14% (High Tolerance)</td></tr>
+                                <tr><td class="py-2 px-3">Day 1 &ndash; Day 2</td><td class="py-2 px-3 font-mono text-orange-300">1.80&times;</td><td class="py-2 px-3">14% &ndash; 29% (Moderate Tolerance)</td></tr>
+                                <tr><td class="py-2 px-3">Day 2 &ndash; Day 3</td><td class="py-2 px-3 font-mono text-orange-200">1.40&times;</td><td class="py-2 px-3">29% &ndash; 43% (Moderate Tolerance)</td></tr>
+                                <tr><td class="py-2 px-3">Day 3 &ndash; Day 4</td><td class="py-2 px-3 font-mono text-yellow-300">1.20&times;</td><td class="py-2 px-3">43% &ndash; 57% (Low Residual)</td></tr>
+                                <tr><td class="py-2 px-3">Day 4 &ndash; Day 5</td><td class="py-2 px-3 font-mono text-yellow-200">1.10&times;</td><td class="py-2 px-3">57% &ndash; 71% (Low Residual)</td></tr>
+                                <tr><td class="py-2 px-3">Day 5 &ndash; Day 6</td><td class="py-2 px-3 font-mono text-emerald-300">1.05&times;</td><td class="py-2 px-3">71% &ndash; 86% (Near Baseline)</td></tr>
+                                <tr><td class="py-2 px-3">Day 6 &ndash; Day 7</td><td class="py-2 px-3 font-mono text-emerald-400">1.02&times;</td><td class="py-2 px-3">86% &ndash; 99% (Baseline Window)</td></tr>
+                                <tr><td class="py-2 px-3">Day 7+ (168+ hrs)</td><td class="py-2 px-3 font-mono text-green-400">1.00&times;</td><td class="py-2 px-3">100% (Full Baseline Reset)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- FAQ Section matching FAQPage JSON-LD -->
+                <section aria-labelledby="faq-heading" class="mt-6 pt-5 border-t border-purple-500/30 text-left space-y-3">
+                    <h2 id="faq-heading" class="text-lg font-bold text-purple-200">Frequently Asked Questions</h2>
+                    <details class="rounded-lg bg-black/30 border border-purple-500/20 p-3">
+                        <summary class="text-xs sm:text-sm font-semibold text-purple-100 cursor-pointer">How long does 5-HT2A psychedelic tolerance take to reset to baseline?</summary>
+                        <p class="text-xs text-gray-300 mt-2 leading-relaxed">Empirical harm-reduction models observe rapid acute tachyphylaxis within hours of administration followed by gradual 5-HT2A receptor resensitization toward baseline (~1.0&times;) over roughly 7 to 14 days depending on prior dose intensity.</p>
+                    </details>
+                    <details class="rounded-lg bg-black/30 border border-purple-500/20 p-3">
+                        <summary class="text-xs sm:text-sm font-semibold text-purple-100 cursor-pointer">How does the 7-day tolerance multiplier formula work?</summary>
+                        <p class="text-xs text-gray-300 mt-2 leading-relaxed">The calculator maps elapsed time since the previous session to a piecewise decay multiplier (from 3.5&times; under 12 hours down to 1.02&times; at day 6 and 1.0&times; at day 7+) scaled by a mild prior-dose intensity factor (0.95&times; to 1.15&times;).</p>
+                    </details>
+                    <details class="rounded-lg bg-black/30 border border-purple-500/20 p-3">
+                        <summary class="text-xs sm:text-sm font-semibold text-purple-100 cursor-pointer">Does this tool run privately without sending health data to a server?</summary>
+                        <p class="text-xs text-gray-300 mt-2 leading-relaxed">Yes. All pharmacokinetics calculations, language preferences, and Three.js WebGL rendering run 100% client-side in your browser with zero analytics tracking or server storage.</p>
+                    </details>
+                    <details class="rounded-lg bg-black/30 border border-purple-500/20 p-3">
+                        <summary class="text-xs sm:text-sm font-semibold text-purple-100 cursor-pointer">Is tolerance reset identical for every individual?</summary>
+                        <p class="text-xs text-gray-300 mt-2 leading-relaxed">No. Individual metabolism, serotonin receptor turnover, concomitant medications, and set/setting vary widely, so mathematical decay curves are strictly educational approximations rather than medical advice.</p>
+                    </details>
+                </section>
+
+                <footer class="mt-6 text-center text-xs opacity-85 space-y-2">
+                    <nav aria-label="Documentation links" class="flex justify-center gap-4 text-purple-300">
+                        <a href="docs.html" class="underline hover:text-purple-100">Model &amp; Formula Docs</a>
+                        <a href="about.html" class="underline hover:text-purple-100">About &amp; Privacy</a>
+                        <a href="https://smalltalkapps.art/" target="_blank" rel="noopener" class="underline hover:text-emerald-400">SmallTalk Apps</a>
+                    </nav>
+                    <p class="text-gray-400">Developed by SmallTalk Apps &bull; Harm Reduction &amp; Scientific Education</p>
                 </footer>
             </main>
         </div>
