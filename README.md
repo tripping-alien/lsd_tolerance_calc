@@ -1,6 +1,8 @@
 # 🧪 LSD Tolerance Model: Time-based Dosing Calculator
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Render-22c55e?style=for-the-badge&logo=render)](https://lsd-tolerance-calc.onrender.com/)
+[![Google Play](https://img.shields.io/badge/Google_Play-Tolerance_Model-00E676?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=net.smalltalkapps.tolerance)
+[![Studio](https://img.shields.io/badge/Studio-smalltalkapps.art-FFBE3B?style=for-the-badge)](https://smalltalkapps.art/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![Google Verified](https://img.shields.io/badge/Google_Search-Console_Verified-blue?style=for-the-badge)](https://lsd-tolerance-calc.onrender.com/)
 [![Zero Upload](https://img.shields.io/badge/Privacy-100%25%20Client--Side-success?style=flat-square)](index.html)
