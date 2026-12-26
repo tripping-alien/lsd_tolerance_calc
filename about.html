@@ -49,6 +49,11 @@
     h1, h2 { color: #e9d5ff; }
     a { color: #c084fc; }
   </style>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    }
+  </script>
 </head>
 <body>
   <main>

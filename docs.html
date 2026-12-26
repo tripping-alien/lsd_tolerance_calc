@@ -54,6 +54,11 @@
     th, td { border-bottom: 1px solid rgba(167,139,250,0.2); padding: 8px 10px; text-align: left; }
     th { color: #d8b4fe; }
   </style>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    }
+  </script>
 </head>
 <body>
   <main>
