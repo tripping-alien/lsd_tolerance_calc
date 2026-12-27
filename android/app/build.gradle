@@ -10,8 +10,8 @@ android {
         applicationId "net.smalltalkapps.tolerance"
         minSdk 24
         targetSdk 36
-        versionCode 16
-        versionName "Spectrum"
+        versionCode 17
+        versionName "Prism"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
