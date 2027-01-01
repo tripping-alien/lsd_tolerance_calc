@@ -191,9 +191,32 @@
             transition: all 0.25s ease;
         }
         .input-field:focus {
-            outline: none;
+            outline: 2px solid transparent;
             border-color: #a78bfa;
             box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.25);
+        }
+
+        :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+            outline: 2px solid #c4b5fd;
+            outline-offset: 2px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            z-index: 10000;
+            padding: 10px 16px;
+            background: #140c29;
+            color: #f5f3ff;
+            border: 2px solid #c4b5fd;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .skip-link:focus,
+        .skip-link:focus-visible {
+            left: 0;
         }
         .input-field::-webkit-calendar-picker-indicator {
             filter: invert(1);
@@ -317,6 +340,7 @@
     </script>
 </head>
 <body class="min-h-screen">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <canvas id="webgl-container"></canvas>
 
@@ -345,7 +369,7 @@
                 </p>
             </header>
 
-            <main class="p-5 sm:p-6 rounded-b-2xl">
+            <main id="main-content" tabindex="-1" class="p-5 sm:p-6 rounded-b-2xl">
                 <p id="info-paragraph" class="text-sm text-gray-300 mb-5 leading-relaxed">
                     This model provides an estimated dose adjustment based on the principle of rapid psychedelic tolerance (5-HT2A receptor downregulation) and a 7-day reversal period.
                 </p>
@@ -381,7 +405,7 @@
 
                 <!-- Disclaimer -->
                 <div class="mt-6 p-4 rounded-xl text-xs disclaimer-box">
-                    <h3 id="disclaimer-title" class="font-bold text-sm mb-1.5">Educational Harm Reduction Notice</h3>
+                    <h2 id="disclaimer-title" class="font-bold text-sm mb-1.5">Educational Harm Reduction Notice</h2>
                     <p id="disclaimer-body" class="leading-relaxed">This mathematical curve is an educational harm-reduction estimation tool based on community-reported 5-HT2A serotonin receptor downregulation over 7 to 14 days. Individual pharmacology varies; verify dosing safely and responsibly.</p>
                 </div>
 

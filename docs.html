@@ -53,6 +53,9 @@
     table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
     th, td { border-bottom: 1px solid rgba(167,139,250,0.2); padding: 8px 10px; text-align: left; }
     th { color: #d8b4fe; }
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 10000; padding: 10px 16px; background: #140c29; color: #f5f3ff; border: 2px solid #c4b5fd; font-weight: 600; text-decoration: none; }
+    .skip-link:focus, .skip-link:focus-visible { left: 0; }
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
   </style>
   <script>
     if ('serviceWorker' in navigator) {
@@ -61,7 +64,8 @@
   </script>
 </head>
 <body>
-  <main>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <main id="main-content" tabindex="-1">
     <nav aria-label="Breadcrumb"><a href="./">Home Calculator</a> &rsaquo; Model Documentation</nav>
     <h1>5-HT2A Tolerance Kinetics Specification</h1>
     <p>This document details the educational estimation equations used in the <a href="./">Tolerance Model Calculator</a>. The tool visualizes empirical community pharmacokinetics relating elapsed recovery hours and prior dosage magnitude to transient serotonin 5-HT2A receptor downregulation.</p>
