@@ -1,5 +1,5 @@
 // Tolerance Model Service Worker (v1) — full offline PWA support
-const CACHE_NAME = 'tolerance-model-offline-v1';
+const CACHE_NAME = 'tolerance-model-offline-v2';
 
 const PRECACHE_LOCAL = [
   './',

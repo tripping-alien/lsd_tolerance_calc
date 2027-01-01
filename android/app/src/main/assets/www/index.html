@@ -558,7 +558,7 @@
         bgPaused = !bgPaused;
         const btn = document.getElementById('toggle-bg-btn');
         btn.textContent = bgPaused ? 'Resume BG' : 'Pause BG';
-        if (!bgPaused) clock.start();
+        if (!bgPaused && clock) clock.start();
     }
 
     // --- Language ---
@@ -588,7 +588,7 @@
             btn.classList.toggle('active', btn.dataset.lang === langCode);
         });
 
-        localStorage.setItem(LANG_STORAGE_KEY, langCode);
+        try { localStorage.setItem(LANG_STORAGE_KEY, langCode); } catch (_) {}
         document.getElementById('output').innerHTML = '';
     }
 
@@ -650,13 +650,21 @@
         const hoursDiff = (now - lastTime) / 3600000;
         const daysDiff = hoursDiff / 24;
 
-        let multiplier = getBaseMultiplier(hoursDiff) * getIntensityFactor(lastDose);
+        let multiplier = 1.0;
+        if (hoursDiff < 168) {
+            const rawIntensity = getIntensityFactor(lastDose);
+            // Taper residual intensity factor linearly down to 1.0 as tolerance resets at 7 days (168h)
+            const taper = Math.max(0, 1 - hoursDiff / 168);
+            const effIntensity = 1 + (rawIntensity - 1) * taper;
+            multiplier = getBaseMultiplier(hoursDiff) * effIntensity;
+        }
         multiplier = Math.max(1.0, Math.round(multiplier * 100) / 100);
 
         const required = Math.round(desired * multiplier);
         const hoursLeft = Math.max(0, 168 - hoursDiff);
-        const daysLeft = Math.floor(hoursLeft / 24);
-        const hrsLeft = Math.round(hoursLeft % 24);
+        const totalHrsLeft = Math.round(hoursLeft);
+        const daysLeft = Math.floor(totalHrsLeft / 24);
+        const hrsLeft = totalHrsLeft % 24;
         const recoveryPct = Math.min(100, Math.round((hoursDiff / 168) * 100));
 
         const status = getStatus(multiplier, L);
@@ -726,8 +734,10 @@
 
         const urlParams = new URLSearchParams(window.location.search);
         const urlLang = urlParams.get('lang')?.toUpperCase();
+        let storedLang = null;
+        try { storedLang = localStorage.getItem(LANG_STORAGE_KEY); } catch (_) {}
         let lang = (urlLang && LANGUAGES[urlLang]) ? urlLang :
-                   localStorage.getItem(LANG_STORAGE_KEY) || 
+                   storedLang || 
                    (navigator.language || '').substring(0, 2).toUpperCase();
         if (!LANGUAGES[lang]) lang = 'EN';
         updateUI(lang);
